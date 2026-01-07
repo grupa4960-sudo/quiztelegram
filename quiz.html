@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Logika Sulit</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+  text-align: center;
+}
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #1c1c1c;
+  border-radius: 10px;
+}
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  font-size: 16px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background: #ffdd33;
+}
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🧠 Quiz Logika Sulit</h2>
+  <p id="question"></p>
+  <div id="answers"></div>
+  <div id="result"></div>
+</div>
+
+<script>
+const quiz = [
+  {
+    q: "Jika semua A adalah B, dan sebagian B adalah C, apakah semua A adalah C?",
+    a: ["Ya", "Tidak", "Kadang-kadang"],
+    correct: 1
+  },
+  {
+    q: "Apa yang datang tapi tidak pernah tiba?",
+    a: ["Kereta", "Waktu", "Masa depan"],
+    correct: 2
+  },
+  {
+    q: "Jika kamu menyebut namaku, aku menghilang. Apa itu?",
+    a: ["Suara", "Diam", "Bayangan"],
+    correct: 1
+  },
+  {
+    q: "Jam rusak berhenti, berapa kali benar dalam sehari?",
+    a: ["0", "1", "2"],
+    correct: 2
+  },
+  {
+    q: "Semakin diambil semakin besar. Apa itu?",
+    a: ["Utang", "Lubang", "Masalah"],
+    correct: 1
+  }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuiz() {
+  document.getElementById("result").innerHTML = "";
+  const q = quiz[index];
+  document.getElementById("question").innerText = q.q;
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.a.forEach((text, i) => {
+    const btn = document.createElement("button");
+    btn.innerText = text;
+    btn.onclick = () => checkAnswer(i);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(choice) {
+  if (choice === quiz[index].correct) {
+    score++;
+    document.getElementById("result").innerText = "✅ Benar!";
+  } else {
+    document.getElementById("result").innerText = "❌ Salah!";
+  }
+
+  setTimeout(() => {
+    index++;
+    if (index < quiz.length) {
+      loadQuiz();
+    } else {
+      document.getElementById("question").innerText =
+        "🎉 Quiz selesai! Skor kamu: " + score + "/" + quiz.length;
+      document.getElementById("answers").innerHTML = "";
+    }
+  }, 1000);
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
